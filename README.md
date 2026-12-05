@@ -1,6 +1,9 @@
 # Signal Filter Design and Verification
 
-![tests](https://github.com/dr-davismunene/signal-filter-design/actions/workflows/tests.yml/badge.svg)
+[![tests](https://github.com/dr-davismunene/signal-filter-design/actions/workflows/tests.yml/badge.svg)](https://github.com/dr-davismunene/signal-filter-design/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Code style: ruff](https://img.shields.io/badge/lint-ruff-informational)
 
 Butterworth digital filters whose frequency response is **measured**, not just predicted. Pure tones are passed through each filter, and the fitted output amplitude is compared with the response computed from the coefficients.
 
@@ -26,12 +29,20 @@ Butterworth digital filters whose frequency response is **measured**, not just p
 | Band-pass | Passes the centre frequency; rejects out-of-band tones by more than 40 dB |
 | Input validation | Invalid cutoffs raise `ValueError` |
 
+## Installation
+
+```bash
+git clone https://github.com/dr-davismunene/signal-filter-design.git
+cd signal-filter-design
+pip install -e ".[dev]"      # package plus test and plotting tools
+```
+
 ## Run it
 
 ```bash
-pip install -r requirements.txt
-pytest -q
-PYTHONPATH=src python examples/demo.py     # regenerate docs/filter_demo.png
+pytest -q                     # run the test suite
+ruff check .                  # lint
+python examples/demo.py       # regenerate the figure in docs/
 ```
 
 ## Example
@@ -42,6 +53,27 @@ from filterlab import design, measured_gain, designed_response
 sos = design("lowpass", order=4, cutoff=1000, fs=8000)
 print(measured_gain(sos, 1500, fs=8000), designed_response(sos, [1500], fs=8000))
 ```
+
+## Project structure
+
+```
+signal-filter-design/
+├── src/filterlab/design.py   design, designed and measured response, stability
+├── tests/test_design.py      cutoff, roll-off, measurement-vs-design and validation checks
+├── examples/demo.py          regenerates docs/filter_demo.png
+├── docs/filter_demo.png
+└── .github/workflows/        runs lint and tests on every push
+```
+
+## Scope and limitations
+
+- Butterworth designs only; Chebyshev, elliptic and FIR filters are not covered.
+- Measured response uses synthetic tones with no added noise or quantisation.
+- Phase response is not tested; only gain is compared.
+
+## Citation
+
+If this code helps your work, please cite it using the metadata in [`CITATION.cff`](CITATION.cff), or use GitHub's **Cite this repository** button.
 
 ## Author
 

@@ -10,7 +10,10 @@ def db(x):
     return 20 * np.log10(x)
 
 
-@pytest.mark.parametrize("kind,cut", [("lowpass", 500), ("highpass", 500), ("bandpass", (300, 900)), ("bandstop", (300, 900))])
+FILTERS = [("lowpass", 500), ("highpass", 500), ("bandpass", (300, 900)), ("bandstop", (300, 900))]
+
+
+@pytest.mark.parametrize("kind,cut", FILTERS)
 def test_designs_are_stable(kind, cut):
     assert is_stable(design(kind, 6, cut, FS))
 
